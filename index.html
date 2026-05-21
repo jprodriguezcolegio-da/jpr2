@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.simplecss.org/simple.css">
+    <link rel="stylesheet" href="/assets/css/style.css">
+
+    <title>Funciones</title>
+</head>
+<body>
+    <h2>Función Time simple</h2>
+    <button id="btnActivar">Activar</button>
+    <hr>
+    <h2>Activación de ciclo de Time</h2>
+    <button id="btnAnimar">Animar</button>
+    <hr>
+    <h2>Cancela clclo del time</h2>
+    <button id="brnCancelar">Cancelar</button>
+    <hr>
+    <h2>Repetir una función las veces que sea necesario</h2>
+    <button id="btnRepetir">Repetir</button>
+</body>
+<script> 
+    var _timer1 = null ;
+
+    /* Uso de time simple */
+    btnActivar.onclick=fnTiempos_2;
+    function fnTiempos_2(){
+        let timerId = setTimeout(fnTiempos, 2000);
+    }
+
+    function fnTiempos(){
+        alert("Hola con espera");
+    }
+
+    /*Ciclo completo*/
+    btnAnimar.onclick=fnAnimar;
+    function fnAnimar(){
+        //clearTimeout(timerId)
+        btnAnimar.style.background = "green";
+        _timer1 = setTimeout(fnAnimar1,1000);
+    }
+
+    function fnAnimar1 ()
+    {
+        btnAnimar.style.background = "red" ;
+        _timer1 = setTimeout(fnAnimar2,1000);
+        return;
+    }
+
+    function fnAnimar2 ()
+    {
+        btnAnimar.style.background = "yellow" ;
+        _timer1 = setTimeout(fnAnimar3,1000);
+        return ;
+    }
+
+    function fnAnimar3 ()
+    {
+        btnAnimar.style.background = "green" ;
+        _timer1 = setTimeout(fnAnimar,1000);
+        return ;
+    }
+
+    brnCancelar.onclick = fnClickCancelar
+      function fnClickCancelar ()
+      {
+        clearTimeout( _timer1 );
+        //console.log( "Cancelado" ) ;
+        btnAnimar.style.background = "grey" ;
+        alert( "Timer cancelado" ) ;
+      }
+
+    btnRepetir.onclick=fnRepetir;
+    function fnRepetir(){
+         let identificador = setInterval(fnTiempos, 1000);
+    }
+</script>
+</html>
